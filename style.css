@@ -1,0 +1,118 @@
+/* ===== BOX MODEL =====
+   border-box: padding and border are INCLUDED in an element's width/height,
+   which makes layouts much easier to calculate. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ===== PAGE LAYOUT (Flexbox) =====
+   The body is a vertical flex container, so the footer stays at the bottom
+   even when there is little content. */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f9fa;
+}
+main {
+  flex: 1; /* main grows to fill the free space */
+}
+
+/* Offset for anchor links so the section title is not hidden behind the top */
+section {
+  scroll-margin-top: 1rem;
+}
+
+/* ===== SUMMARY CARDS (CSS Grid) =====
+   2 columns on phones, 4 columns on wider screens (see media query below). */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.summary-card {
+  border: 1px solid #dee2e6;       /* box model: border */
+  border-left: 5px solid #0d6efd;  /* thicker accent on the left */
+  margin: 0;                       /* box model: margin */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+/* :hover pseudo-class - card lifts when the mouse is over it */
+.summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== FILTER BAR (Flexbox) ===== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;   /* items move to a new line on small screens */
+  gap: 1rem;
+}
+.filter-bar > div {
+  flex: 1 1 250px;   /* grow, shrink, minimum width 250px */
+}
+
+/* ===== FORM: :focus and :hover pseudo-classes ===== */
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.3);
+}
+.form-control,
+.form-select {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ===== BUTTONS: smooth transition + :hover + :disabled ===== */
+.btn {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ===== TABLE ===== */
+.appointment-table {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+}
+.appointment-table th,
+.appointment-table td {
+  padding: 0.75rem;                /* box model: padding */
+}
+.appointment-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+.appointment-table tbody tr:hover {
+  background-color: #eaf3ff;       /* highlight row on hover */
+}
+.action-buttons {
+  display: flex;                   /* buttons side by side */
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.small-email {
+  display: block;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+/* ===== RESPONSIVE DESIGN (media query) ===== */
+@media (min-width: 768px) {
+  .summary-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 575px) {
+  .appointment-table th,
+  .appointment-table td {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+}
